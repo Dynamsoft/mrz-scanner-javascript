@@ -253,19 +253,13 @@ body[data-view="landing"] #landing-section {
 }
 
 #home-error {
+	align-self: center;
 	width: 100%;
 	max-width: 370px;
 }
 
 #home-error:empty {
 	display: none;
-}
-
-/* Light variant for the white mobile card. */
-.mobile-landing-content .error-message {
-	background: var(--error-bg-light);
-	color: var(--error-fg-light);
-	border-left-color: var(--error-border);
 }
 
 /* Mobile/desktop landing swap is driven by these media queries so the
