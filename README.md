@@ -10,6 +10,7 @@ For background on MRZs and system requirements, see the [MRZ Introduction](https
 - [Step 1: Create the Sample Page](#step-1-create-the-sample-page)
 - [Step 2: Open the Page in a Browser](#step-2-open-the-page-in-a-browser)
 - [Customizing the MRZ Scanner](#customizing-the-mrz-scanner)
+- [Samples](#samples)
 - [Next Steps](#next-steps)
 
 ## License
@@ -191,6 +192,17 @@ Double-click `index.html` (or drag it into a browser window) and grant camera pe
 The scanner exposes a focused set of customization options across two configuration interfaces — `MRZScannerConfig` (top-level) and `MRZScannerViewConfig` (nested under `scannerViewConfig`). With these you can restrict which MRZ document types are recognized, control which images are returned on the result, show or hide individual UI elements, tune the multi-side flip flow, restyle toolbar buttons, localize every on-screen message, and re-skin the overlay via theme tokens.
 
 For the full option reference with snippets for each group, see the [MRZ Scanner Customization Guide](https://www.dynamsoft.com/mrz-scanner/docs/web/guides/mrz-scanner-customization.html).
+
+## Samples
+
+This repository contains these samples:
+
+- [`samples/hello-world.html`](samples/hello-world.html): the page from this guide. It loads the library from the `dist` folder of this repository.
+- [`samples/use-file-input.html`](samples/use-file-input.html): scans from the camera, an image file, or the first page of a PDF file.
+- [`samples/frameworks`](samples/frameworks/README.md): Angular, React, and Vue apps.
+- [`samples/demo`](samples/demo/README.md): the source of the [online demo](https://demo.dynamsoft.com/mrz-scanner/), in TypeScript.
+
+To run a sample, clone this repository, and replace `YOUR_LICENSE_KEY_HERE` in the sample with your license key. Open the two HTML files as described in [Step 2](#step-2-open-the-page-in-a-browser). For the other samples, follow their README files.
 
 ## Next Steps
 
