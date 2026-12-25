@@ -20,6 +20,11 @@ export class AppComponent implements OnInit, OnDestroy {
 		try {
 			this.mrzScanner = new MRZScanner({
 				license: "YOUR_LICENSE_KEY_HERE", // Replace with your Dynamsoft license key
+				// Load the engine files that the build copies into the app
+				engineResourcePaths: {
+					dcvBundle: "/dynamsoft-capture-vision-bundle/dist/",
+					dcvData: "/dynamsoft-capture-vision-data/",
+				},
 			});
 
 			const scanResult = await this.mrzScanner.launch();

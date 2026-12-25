@@ -29,6 +29,11 @@ function App() {
 			try {
 				const mrzScanner = new MRZScanner({
 					license: "YOUR_LICENSE_KEY_HERE", // Replace with your Dynamsoft license key
+					// Load the engine files that the build copies into the app
+					engineResourcePaths: {
+						dcvBundle: "/dynamsoft-capture-vision-bundle/dist/",
+						dcvData: "/dynamsoft-capture-vision-data/",
+					},
 				});
 				scannerRef.current = mrzScanner;
 
