@@ -4,8 +4,8 @@ A self-contained plain TypeScript + HTML + CSS sample of the [Dynamsoft MRZ Scan
 
 ## Overview
 
-1. **Landing**: "Start Camera Scan" / "Scan from File" buttons. On wide viewports it also shows a QR code + "Continue on Desktop" so phone users get nudged to the better camera path.
-2. **Scanner**: launch the MRZ Scanner. All configurations for the scanner are left as default.
+1. **Landing**: on narrow viewports, a "Continue" button that starts the camera scan. On wide viewports, "Scan from camera" / "Scan from image file" buttons, and a QR code that opens the demo on a phone, which usually has the better camera.
+2. **Scanner**: launch the MRZ Scanner. The demo sets the license, the engine resource paths, and the returned images. All other configurations are left as default.
 3. **Result**: Summary card with name / portrait, Processed/Original image tabs, Personal Info + Document Info field tables, the raw MRZ text, and Re-scan / Return-home actions.
 
 ## File layout
@@ -14,15 +14,15 @@ A self-contained plain TypeScript + HTML + CSS sample of the [Dynamsoft MRZ Scan
 samples/demo/
 ├── index.html               # markup for all three phases
 ├── css/
-    ├── index.css            # shared stylesheet — palette in :root tokens
-    ├── landing.css          # landing page, one for mobile and desktop
-    ├── result.css           # result view matches default style of MRZ Scanner
+│   ├── index.css            # shared stylesheet — palette in :root tokens
+│   ├── landing.css          # landing page, for mobile and desktop
+│   └── result.css           # result view, matches default style of MRZ Scanner
 ├── tsconfig.json            # IDE/LSP project config (Vite handles build)
-├── vite.config.ts           # demo-build config: bundles src/ + mirrors DCV into public/, serve /public and /dist
-├── assets/                  # static assets (logo, QR code SVG)
+├── vite.config.ts           # demo-build config: bundles src/ + mirrors DCV into public/
+├── assets/                  # static assets (logos, QR code, landing photo)
 └── src/                     # TypeScript source
     ├── dom.ts               # $<T>(id) helper, CaptureConfig type
-    ├── view.ts              # body[data-view] state, mobile/desktop split, info menu
+    ├── view.ts              # body[data-view] state, info menu
     ├── scanner.ts           # MRZScanner instance + camera/file/rescan entry points
     ├── results.ts           # displayResults(result, config)
     └── index.ts             # entry — wires DOM events to the exports above
@@ -32,21 +32,22 @@ The build output lands in `samples/demo/dist/` (gitignored).
 
 ## Running locally
 
+Install [Node.js](https://nodejs.org/) 24, the version that the `dynamsoft-mrz-scanner` package requires. Then replace `YOUR_LICENSE_KEY_HERE` in `src/scanner.ts` with your license key.
+
 From the `samples/demo` directory:
 
 ```shell
 npm install
-npm run build
 npm run dev
 ```
 
-Open the link in your browser as shown by Vite in the shell output(default `https://localhost:5173/`). Accept the self-signed cert.
+Open the link in your browser as shown by Vite in the shell output (default `https://localhost:5173/`). Accept the self-signed cert.
 
-This serves your source files directly, which has the benefit of live updates via Vite, so you can see your changes live without reloading (HMR). See below for running bundled files locally that you would deploy in production.
+This serves your source files directly, and Vite updates the page in the browser when you save a change. See below for running bundled files locally that you would deploy in production.
 
 ## Preview build
 
-Once satisfied with the application, you can serve the production build files (from `/dist`) by running
+Once satisfied with the application, you can serve the production build files (from `dist/`) by running
 
 ```shell
 npm run build
@@ -62,11 +63,10 @@ and opening the link to the Vite server (default `https://localhost:4173/`). Bec
 ```
 samples/demo/dist/
 ├── index.html
-├── assets/                               # bundled demo + SDK ESM, plus
-│   ├── index-<hash>.js                   #   own resources picked up by
-│   ├── index-<hash>.css                  #   Vite from new URL(...)
-│   ├── mrz-scanner.template-<hash>.json
-│   └── mrz-scanner.ui-<hash>.xml
+├── assets/                               # bundled demo + SDK ESM, images
+│   ├── index-<hash>.js
+│   ├── index-<hash>.css
+│   └── <image>-<hash>.{svg,png,jpg}
 ├── dynamsoft-capture-vision-bundle/      # WASM, parser data
 └── dynamsoft-capture-vision-data/        # OCR data files
 ```
@@ -83,12 +83,10 @@ import { MRZScanner, EnumDocumentSide } from "dynamsoft-mrz-scanner";
 
 DCV is self-hosted rather than fetched from jsDelivr (the SDK's default). `vite.config.ts` copies the `dynamsoft-capture-vision-bundle` and `dynamsoft-capture-vision-data` packages from `node_modules` into `public/`, and `src/scanner.ts` passes `engineResourcePaths` to the `MRZScanner` constructor pointing at those copies under `import.meta.env.BASE_URL`. Vite copies `public/` into `dist/` on build, so the deployed demo serves DCV from its own origin.
 
-[self]: https://nodejs.org/api/packages.html#self-referencing-a-package-using-its-name
-
 ## SDK API reference
 
 - [User guide](https://www.dynamsoft.com/mrz-scanner/docs/web/guides/mrz-scanner.html)
-- [Customisation guide](https://www.dynamsoft.com/mrz-scanner/docs/web/guides/mrz-scanner-customization.html)
+- [Customization guide](https://www.dynamsoft.com/mrz-scanner/docs/web/guides/mrz-scanner-customization.html)
 - [`MRZScanner`](https://www.dynamsoft.com/mrz-scanner/docs/web/api/mrz-scanner.html#mrzscanner) /
   [`MRZScannerConfig`](https://www.dynamsoft.com/mrz-scanner/docs/web/api/mrz-scanner.html#mrzscannerconfig) /
   [`MRZResult`](https://www.dynamsoft.com/mrz-scanner/docs/web/api/mrz-scanner.html#mrzresult)

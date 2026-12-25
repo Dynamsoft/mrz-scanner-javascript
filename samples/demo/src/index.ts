@@ -1,6 +1,6 @@
 // Demo entry point — wire DOM events to the helpers exported from each
-// module. The supporting modules (view, scanner, results, chrome) attach
-// their own internal listeners at import time.
+// module. The view and results modules attach their own internal
+// listeners at import time.
 
 import { $ } from "./dom.js";
 import { showLanding } from "./view.js";
