@@ -48,8 +48,8 @@
 						"prebundle": {
 							"exclude": [
 								"dynamsoft-mrz-scanner",
-								"@dynamsoft/dynamsoft-capture-vision-bundle",
-								"@dynamsoft/dynamsoft-capture-vision-data"
+								"dynamsoft-capture-vision-bundle",
+								"dynamsoft-capture-vision-data"
 							]
 						}
 					},
