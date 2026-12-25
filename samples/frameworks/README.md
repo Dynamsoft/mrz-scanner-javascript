@@ -16,7 +16,13 @@ These samples demonstrate how to use the `MRZScanner` API from the [Dynamsoft MR
 > [!WARNING]
 > MRZ Scanner JS requires a valid license key to operate. Please see the [licensing documentation](https://www.dynamsoft.com/mrz-scanner/docs/web/guides/mrz-scanner.html#license) to sign up for a free trial or a full license.
 
-Navigate to the root directory of one of the framework sample.
+Install [Node.js](https://nodejs.org/) 24, the version that the `dynamsoft-mrz-scanner` package requires.
+
+Navigate to the root directory of one of the framework samples. Then replace `YOUR_LICENSE_KEY_HERE` with your license key in the component file:
+
+- **Angular**: `src/app/app.component.ts`
+- **React**: `src/App.tsx`
+- **Vue**: `src/App.vue`
 
 ### 1. Install Dependencies
 
@@ -30,7 +36,7 @@ npm install
 npm run dev
 ```
 
-Then open the URL presented in the console to view the sample app.
+Then open the URL presented in the console to view the sample app. The development server uses a self-signed certificate, so accept the browser warning.
 
 ### 3. Build for Production
 
@@ -49,7 +55,7 @@ npm run preview
 Read the official documentation to learn how to use and configure the MRZ Scanner:
 
 - [general user guide](https://www.dynamsoft.com/mrz-scanner/docs/web/guides/mrz-scanner.html)
-- [customisation guide](https://www.dynamsoft.com/mrz-scanner/docs/web/guides/mrz-scanner-customization.html)
+- [customization guide](https://www.dynamsoft.com/mrz-scanner/docs/web/guides/mrz-scanner-customization.html)
 
 ## Support
 
