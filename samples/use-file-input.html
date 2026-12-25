@@ -61,7 +61,8 @@
 				try {
 					// Load the PDF file
 					const arrayBuffer = await file.arrayBuffer();
-					const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+					// Keep isEvalSupported off: with this pdf.js version, a crafted PDF can otherwise run scripts (CVE-2024-4367)
+					const pdf = await pdfjsLib.getDocument({ data: arrayBuffer, isEvalSupported: false }).promise;
 
 					// Get the first page only
 					if (pdf.numPages === 0) {
