@@ -19,7 +19,7 @@
 			});
 
 			const result = await mrzscanner.launch();
-			if (!result?.data) {
+			if (!result?.data?.mrzText) {
 				results.textContent = "No MRZ scanned. Please try again.";
 			} else {
 				const mrzSide = result.getDocumentImage(Dynamsoft.EnumDocumentSide.MRZ);

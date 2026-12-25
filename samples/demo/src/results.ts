@@ -77,7 +77,8 @@ document.querySelectorAll<HTMLButtonElement>(".tab-btn").forEach((btn) => {
 });
 
 export function displayResults(result: MRZResult, config: CaptureConfig): void {
-	if (!result.data) {
+	// An image without an MRZ returns an empty data object.
+	if (!result.data?.mrzText) {
 		showLanding();
 		homeError.innerHTML = `<div class="error-message">No MRZ data detected. Please try again.</div>`;
 		return;

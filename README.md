@@ -95,12 +95,12 @@ Below the constructor, `await` `launch()` at the module's top level:
 
 ```js
 const result = await mrzscanner.launch();
-if (!result?.data) {
+if (!result?.data?.mrzText) {
 	results.textContent = "No MRZ scanned. Please try again.";
 }
 ```
 
-`launch()` opens the **MRZScannerView** (live camera + guide frame). When an MRZ is recognized — from the live feed or an uploaded image — the promise resolves with an `MRZResult`. A cancelled or failed scan resolves with no `data`, so we fall back to a short message.
+`launch()` opens the **MRZScannerView** (live camera + guide frame). When an MRZ is recognized — from the live feed or an uploaded image — the promise resolves with an `MRZResult`. A cancelled or failed scan resolves with no `data`, and an image without an MRZ resolves with an empty `data` object. In both cases, we fall back to a short message.
 
 ### 1.5: Render the Result
 
@@ -108,7 +108,7 @@ Expand the success branch to append both document-side crops, the portrait crop,
 
 ```js
 const result = await mrzscanner.launch();
-if (!result?.data) {
+if (!result?.data?.mrzText) {
 	results.textContent = "No MRZ scanned. Please try again.";
 } else {
 	const mrzSide = result.getDocumentImage(Dynamsoft.EnumDocumentSide.MRZ);
@@ -126,7 +126,7 @@ if (!result?.data) {
 
 Key bits:
 
-- `result.data` — the parsed MRZ payload (names, document number, dates, etc.). Missing means the scan failed or was cancelled; an image loaded with no MRZ in it comes back with an empty object, so check for the fields you need (for example `result.data.documentNumber`).
+- `result.data` — the parsed MRZ payload (names, document number, dates, etc.). Missing means the scan failed or was cancelled; an image loaded with no MRZ in it comes back with an empty object, so check for a field that you need (here `result.data.mrzText`).
 - `result.getDocumentImage(side)` — deskewed crop of the document. `EnumDocumentSide.MRZ` is the side carrying the MRZ; `EnumDocumentSide.Opposite` is the other side, only populated when the portrait was found on the opposite side (multi-side scanning). The result also exposes `getOriginalImage(side)` for the raw uncropped frame; set `returnOriginalImage: false` on the scanner config to withhold it.
 - `result.getPortraitImage()` — cropped portrait, regardless of which side it was found on.
 - `toCanvas()` — returns an `HTMLCanvasElement` ready to append.
@@ -160,7 +160,7 @@ The finished file:
 			});
 
 			const result = await mrzscanner.launch();
-			if (!result?.data) {
+			if (!result?.data?.mrzText) {
 				results.textContent = "No MRZ scanned. Please try again.";
 			} else {
 				const mrzSide = result.getDocumentImage(Dynamsoft.EnumDocumentSide.MRZ);

@@ -109,7 +109,8 @@
 			function displayResult(result) {
 				console.log(result);
 
-				if (result?.data) {
+				// An image without an MRZ returns an empty data object
+				if (result?.data?.mrzText) {
 					resultContainer.innerHTML = ""; // Clear placeholder content
 
 					const originalImage = result.getOriginalImage(Dynamsoft.EnumDocumentSide.MRZ);
